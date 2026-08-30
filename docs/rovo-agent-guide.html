@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rovo Agent 全攻略</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+  :root{
+    --bg:#F1F4FB;
+    --surface:#FFFFFF;
+    --surface-2:#F7F9FE;
+    --ink:#141A2C;
+    --ink-soft:#39415A;
+    --muted:#626C86;
+    --faint:#8A93AC;
+    --accent:#2F53D6;
+    --accent-ink:#274ACB;
+    --teal:#0C8C9B;
+    --border:#E0E6F2;
+    --border-strong:#CDD5E8;
+    --code-bg:#EEF1FA;
+    --code-ink:#274ACB;
+
+    --ci-blue-bg:#ECF1FE;   --ci-blue-bar:#2F53D6;   --ci-blue-ink:#22357F;
+    --ci-amber-bg:#FCF3E2;  --ci-amber-bar:#C9871A;  --ci-amber-ink:#7A520C;
+    --ci-green-bg:#E4F5F0;  --ci-green-bar:#12977F;  --ci-green-ink:#0C5E4F;
+    --ci-violet-bg:#F0EBFB; --ci-violet-bar:#6E49CC; --ci-violet-ink:#472C86;
+
+    --maxw:812px;
+    --shadow:0 1px 2px rgba(20,26,44,.04), 0 8px 30px rgba(20,26,44,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0C1020;
+      --surface:#141A2C;
+      --surface-2:#171E33;
+      --ink:#E9ECF7;
+      --ink-soft:#C3CAE0;
+      --muted:#98A1BC;
+      --faint:#6F7997;
+      --accent:#8AA0FF;
+      --accent-ink:#A6B6FF;
+      --teal:#4FD3C4;
+      --border:#26304A;
+      --border-strong:#33405F;
+      --code-bg:#1C2440;
+      --code-ink:#A6B6FF;
+
+      --ci-blue-bg:#161E3D;   --ci-blue-bar:#7C93FF;   --ci-blue-ink:#B9C6FF;
+      --ci-amber-bg:#2A2213;  --ci-amber-bar:#E0A93F;  --ci-amber-ink:#F0C877;
+      --ci-green-bg:#12241F;  --ci-green-bar:#3AC7B2;  --ci-green-ink:#7FE3D4;
+      --ci-violet-bg:#1F1937; --ci-violet-bar:#9B7CEB; --ci-violet-ink:#C7B4F5;
+
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 34px rgba(0,0,0,.34);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0C1020;
+    --surface:#141A2C;
+    --surface-2:#171E33;
+    --ink:#E9ECF7;
+    --ink-soft:#C3CAE0;
+    --muted:#98A1BC;
+    --faint:#6F7997;
+    --accent:#8AA0FF;
+    --accent-ink:#A6B6FF;
+    --teal:#4FD3C4;
+    --border:#26304A;
+    --border-strong:#33405F;
+    --code-bg:#1C2440;
+    --code-ink:#A6B6FF;
+
+    --ci-blue-bg:#161E3D;   --ci-blue-bar:#7C93FF;   --ci-blue-ink:#B9C6FF;
+    --ci-amber-bg:#2A2213;  --ci-amber-bar:#E0A93F;  --ci-amber-ink:#F0C877;
+    --ci-green-bg:#12241F;  --ci-green-bar:#3AC7B2;  --ci-green-ink:#7FE3D4;
+    --ci-violet-bg:#1F1937; --ci-violet-bar:#9B7CEB; --ci-violet-ink:#C7B4F5;
+
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 34px rgba(0,0,0,.34);
+  }
+
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Manrope","Noto Sans TC","PingFang TC","Microsoft JhengHei",-apple-system,system-ui,sans-serif;
+    font-size:17px;
+    line-height:1.78;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px;}
+
+  /* ---- Header ---- */
+  header.masthead{
+    position:relative;
+    overflow:hidden;
+    border-bottom:1px solid var(--border);
+    background:
+      radial-gradient(1100px 380px at 82% -10%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%),
+      radial-gradient(760px 320px at 6% 0%, color-mix(in srgb, var(--teal) 12%, transparent), transparent 55%),
+      var(--surface);
+  }
+  .masthead .wrap{padding-top:64px;padding-bottom:52px;}
+  .eyebrow{
+    font-family:"Manrope",sans-serif;
+    font-weight:700;
+    font-size:12.5px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--accent-ink);
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    margin-bottom:22px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent);}
+  h1.title{
+    font-family:"Noto Sans TC","Manrope",sans-serif;
+    font-weight:900;
+    font-size:clamp(30px,5.4vw,46px);
+    line-height:1.22;
+    letter-spacing:-.01em;
+    margin:0 0 18px;
+    text-wrap:balance;
+    color:var(--ink);
+  }
+  h1.title .grad{
+    background:linear-gradient(100deg,var(--accent),var(--teal));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .lede{
+    font-size:18.5px;
+    color:var(--ink-soft);
+    max-width:56ch;
+    margin:0;
+    line-height:1.75;
+  }
+
+  /* ---- TOC ---- */
+  nav.toc{
+    margin:38px 0 8px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:22px 26px 24px;
+    box-shadow:var(--shadow);
+  }
+  nav.toc h2{
+    font-family:"Manrope",sans-serif;
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--faint);font-weight:700;margin:0 0 14px;
+  }
+  nav.toc ol{
+    list-style:none;margin:0;padding:0;
+    display:grid;grid-template-columns:1fr 1fr;gap:6px 30px;
+    counter-reset:toc;
+  }
+  nav.toc a{
+    display:flex;gap:12px;align-items:baseline;
+    text-decoration:none;color:var(--ink-soft);
+    padding:7px 8px;border-radius:9px;
+    transition:background .16s ease,color .16s ease;
+    font-size:15.5px;
+  }
+  nav.toc a:hover{background:var(--surface-2);color:var(--accent-ink);}
+  nav.toc a .num{
+    font-family:"JetBrains Mono",monospace;
+    font-size:12.5px;font-weight:600;color:var(--accent);
+    min-width:1.4em;
+  }
+  @media (max-width:600px){nav.toc ol{grid-template-columns:1fr;}}
+
+  main{padding:26px 0 40px;}
+
+  /* ---- Sections ---- */
+  section{padding:34px 0;border-top:1px solid var(--border);}
+  section:first-of-type{border-top:none;}
+  .sec-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:6px;}
+  .sec-num{
+    font-family:"JetBrains Mono",monospace;
+    font-weight:600;font-size:15px;
+    color:var(--accent);
+    background:var(--code-bg);
+    border:1px solid color-mix(in srgb,var(--accent) 24%,transparent);
+    border-radius:9px;
+    padding:5px 10px;
+    line-height:1.4;
+    flex:none;
+    margin-top:6px;
+  }
+  h2.sec-title{
+    font-family:"Noto Sans TC","Manrope",sans-serif;
+    font-weight:900;
+    font-size:clamp(22px,3.4vw,28px);
+    line-height:1.35;letter-spacing:-.005em;
+    margin:0;color:var(--ink);text-wrap:balance;
+  }
+  h3{
+    font-family:"Noto Sans TC","Manrope",sans-serif;
+    font-weight:700;font-size:19.5px;line-height:1.5;
+    margin:30px 0 10px;color:var(--ink);
+    padding-bottom:8px;border-bottom:2px solid var(--border);
+    display:inline-block;
+  }
+  p{margin:16px 0;color:var(--ink-soft);}
+  strong{font-weight:700;color:var(--ink);}
+  .em{
+    font-weight:700;
+    color:var(--accent-ink);
+  }
+
+  /* ---- Lists ---- */
+  ul.doc{list-style:none;margin:16px 0;padding:0;}
+  ul.doc > li{
+    position:relative;padding-left:26px;margin:12px 0;color:var(--ink-soft);
+  }
+  ul.doc > li::before{
+    content:"";position:absolute;left:4px;top:.72em;
+    width:8px;height:8px;border-radius:2px;
+    background:var(--accent);transform:rotate(45deg);
+  }
+  ul.doc ul{list-style:none;margin:8px 0 4px;padding:0;}
+  ul.doc ul > li{
+    position:relative;padding-left:24px;margin:7px 0;color:var(--muted);font-size:16px;
+  }
+  ul.doc ul > li::before{
+    content:"";position:absolute;left:5px;top:.78em;
+    width:7px;height:7px;border-radius:50%;
+    background:transparent;border:1.6px solid var(--teal);
+  }
+  ol.doc{margin:16px 0;padding-left:0;list-style:none;counter-reset:step;}
+  ol.doc > li{
+    position:relative;padding-left:46px;margin:16px 0;color:var(--ink-soft);
+    counter-increment:step;
+  }
+  ol.doc > li::before{
+    content:counter(step);
+    position:absolute;left:0;top:1px;
+    width:30px;height:30px;border-radius:9px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:600;
+    color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-ink));
+  }
+
+  /* ---- Code ---- */
+  code{
+    font-family:"JetBrains Mono",monospace;
+    font-size:.9em;
+    background:var(--code-bg);
+    color:var(--code-ink);
+    padding:.14em .45em;
+    border-radius:6px;
+    border:1px solid color-mix(in srgb,var(--accent) 16%,transparent);
+    font-weight:600;
+    word-break:break-word;
+  }
+
+  /* ---- Tables ---- */
+  .table-wrap{
+    overflow-x:auto;
+    margin:22px 0;
+    border:1px solid var(--border);
+    border-radius:14px;
+    box-shadow:var(--shadow);
+    background:var(--surface);
+  }
+  table{border-collapse:collapse;width:100%;min-width:520px;font-size:15.5px;}
+  thead th{
+    background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface));
+    color:var(--ink);
+    font-family:"Noto Sans TC","Manrope",sans-serif;
+    font-weight:700;
+    text-align:left;
+    padding:14px 18px;
+    border-bottom:2px solid var(--border-strong);
+    white-space:nowrap;
+  }
+  tbody td{
+    padding:13px 18px;
+    border-bottom:1px solid var(--border);
+    color:var(--ink-soft);
+    vertical-align:top;
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even){background:var(--surface-2);}
+  tbody th[scope="row"]{
+    padding:13px 18px;text-align:left;font-weight:700;color:var(--ink);
+    border-bottom:1px solid var(--border);white-space:nowrap;
+  }
+  td.num,th.num{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);white-space:nowrap;}
+
+  /* ---- Callouts ---- */
+  .callout{
+    margin:24px 0;
+    border-radius:14px;
+    padding:20px 22px 20px 24px;
+    border:1px solid var(--border);
+    border-left-width:5px;
+    position:relative;
+  }
+  .callout .c-label{
+    font-family:"Manrope",sans-serif;
+    font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;
+    display:flex;align-items:center;gap:9px;margin-bottom:8px;
+  }
+  .callout .c-label svg{width:17px;height:17px;flex:none;}
+  .callout p{margin:6px 0;}
+  .callout p:first-of-type{margin-top:0;}
+  .callout p:last-child{margin-bottom:0;}
+
+  .callout.blue{background:var(--ci-blue-bg);border-left-color:var(--ci-blue-bar);}
+  .callout.blue .c-label{color:var(--ci-blue-ink);}
+  .callout.blue strong{color:var(--ci-blue-ink);}
+
+  .callout.amber{background:var(--ci-amber-bg);border-left-color:var(--ci-amber-bar);}
+  .callout.amber .c-label{color:var(--ci-amber-ink);}
+  .callout.amber strong{color:var(--ci-amber-ink);}
+
+  .callout.green{background:var(--ci-green-bg);border-left-color:var(--ci-green-bar);}
+  .callout.green .c-label{color:var(--ci-green-ink);}
+  .callout.green strong{color:var(--ci-green-ink);}
+
+  .callout.violet{background:var(--ci-violet-bg);border-left-color:var(--ci-violet-bar);}
+  .callout.violet .c-label{color:var(--ci-violet-ink);}
+  .callout.violet strong{color:var(--ci-violet-ink);}
+  .callout.violet p{font-size:18px;color:var(--ci-violet-ink);line-height:1.7;}
+
+  /* ---- Footer ---- */
+  footer{
+    border-top:1px solid var(--border);
+    padding:30px 0 56px;
+    color:var(--faint);
+    font-size:13.5px;
+  }
+  footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;}
+  footer .brand{font-family:"Manrope",sans-serif;font-weight:700;letter-spacing:.02em;color:var(--muted);}
+
+  a:focus-visible,nav.toc a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*{transition:none!important;}}
+  section{scroll-margin-top:20px;}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span>Atlassian Rovo · AI 生產力指南</div>
+    <h1 class="title">Atlassian Rovo Agent 全攻略：<br>從機制到實戰，打造你的 <span class="grad">AI 數位同事</span></h1>
+    <p class="lede">深入剖析 Rovo 的推理層級、計費機制與實戰場景，看它如何把 AI 從諮詢對象，轉化為能真正動手做事的執行戰力。</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="目錄">
+    <h2>目錄</h2>
+    <ol>
+      <li><a href="#s1"><span class="num">1</span><span>引言：告別混亂，迎來你的 AI 夥伴</span></a></li>
+      <li><a href="#s2"><span class="num">2</span><span>機制拆解：三個推理層級的智慧差異</span></a></li>
+      <li><a href="#s3"><span class="num">3</span><span>關鍵辨析：工具與技能的本質區別</span></a></li>
+      <li><a href="#s4"><span class="num">4</span><span>計費制度：Credit 點數與額度池機制</span></a></li>
+      <li><a href="#s5"><span class="num">5</span><span>應用場景：5 大實戰影響力</span></a></li>
+      <li><a href="#s6"><span class="num">6</span><span>總結：邁向 Teamwork Graph 的新時代</span></a></li>
+    </ol>
+  </nav>
+</div>
+
+<main class="wrap">
+
+  <section id="s1">
+    <div class="sec-head"><span class="sec-num">1</span><h2 class="sec-title">引言：告別混亂，迎來你的 AI 夥伴</h2></div>
+    <p>在現代數位職場中，「資訊碎片化」已成為企業生產力的隱形殺手。我們的創意散落在 Confluence 頁面、進度堆積在 Jira 工作項，而溝通則淹沒在各式通訊軟體中。頻繁的工具切換不僅中斷深度工作的「心流」，更讓尋找正確資訊本身變成一項耗時的苦差事。</p>
+    <p>Atlassian Rovo 的誕生，標誌著工作模式的典範轉移。它不再只是傳統意義上「問一答一」的聊天機器人，而是一位深度整合進工作流程、能夠真正「動手做事」的<strong>數位同事</strong>。Rovo Agent 憑藉對組織數據的深層理解，能代表用戶執行複雜的業務邏輯。身為 AI 生產力顧問，我將帶領各位深入剖析 Rovo 的運行機制，看看它如何將 AI 從諮詢對象，轉化為實質的執行戰力。</p>
+  </section>
+
+  <section id="s2">
+    <div class="sec-head"><span class="sec-num">2</span><h2 class="sec-title">機制拆解：三個推理層級的智慧差異</h2></div>
+    <p>要駕馭 Rovo Agent，關鍵在於理解其「推理層級（Reasoning Tier）」。這決定了 AI 在處理任務時的邏輯深度、運算成本以及它願意為你付出多少「思考」時間。</p>
+
+    <ul class="doc">
+      <li>
+        <strong>Quick Answer（快速回答）：</strong>
+        <ul>
+          <li><strong>定位：</strong>追求極速，適合單一資訊檢索或簡單的事實詢問。</li>
+          <li><strong>機制：</strong>限制在 10 次推理循環（Loop）內。</li>
+          <li><strong>場景：</strong>例如客服代理 Agent 根據關鍵字，快速對進件工單進行初步分類（Triage）。</li>
+        </ul>
+      </li>
+      <li>
+        <strong>Think Deeper（深度思考）：</strong>
+        <ul>
+          <li><strong>定位：</strong>多步驟邏輯推理，適合需要分析、合成與權衡的複雜任務。</li>
+          <li><strong>機制：</strong>具備高達 60 次推理循環上限，且擁有<strong>自我修正（Self-correction）與內建質量驗證</strong>能力，若結果未達邏輯門檻將自動重試。</li>
+          <li><strong>變動計費：</strong>消耗額度取決於運算 effort，包括推理步驟深度、掃描的數據量、調用的工具數量以及所選用的 <strong>LLM 模型倍率（Multipliers）</strong>。</li>
+        </ul>
+      </li>
+      <li>
+        <strong>Deep Research（深層研究）：</strong>
+        <ul>
+          <li><strong>定位：</strong>你的專屬研究助手。</li>
+          <li><strong>計費：</strong>每次請求固定消耗 <code>100 Credits</code>，提供最詳盡的跨專案資訊彙整與研究分析。</li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="callout blue">
+      <div class="c-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2v.3h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2Z"/></svg>
+        專家洞察
+      </div>
+      <p><strong>為何推理循環是 AI 的靈魂？</strong> 在「Think Deeper」模式下，Agent 使用頂尖的前沿模型（Frontier Models）。它不只是執行指令，而是在執行過程中動態規劃、搜索數據，並在發現邏輯斷點時即時修正方向。這種迭代能力是處理「具有高度不確定性」任務（如評估技術債或分析專案依賴關係）的勝負點。</p>
+    </div>
+  </section>
+
+  <section id="s3">
+    <div class="sec-head"><span class="sec-num">3</span><h2 class="sec-title">關鍵辨析：工具 (Tools) 與技能 (Skills) 的本質區別</h2></div>
+    <p>在配置 Agent 時，區分這兩者對於打造高效數位同仁至關重要。簡單來說，「工具」是 Agent 的手腳，「技能」則是它的專業執照。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">特性</th><th scope="col">工具 (Tools)</th><th scope="col">技能 (Skills)</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">定義</th><td>單一且具體的原子化動作（Atomic Actions）。</td><td>可重複使用的多步驟指令與邏輯編排（Orchestration）。</td></tr>
+          <tr><th scope="row">範例</th><td>在 Jira 「建立工作項」或「更新狀態」。</td><td>「撰寫 PRD」或「產出發布日誌」。</td></tr>
+          <tr><th scope="row">互動</th><td>執行單純的資料讀寫。</td><td>運用推理將多個工具串聯成完整的工作流。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>當你為 Agent 添加一項「技能」時，該技能所需的相關「工具」將會自動被添加，無需手動逐一設定。這確保了 Agent 具備完成該任務所需的完整行動能力。</p>
+  </section>
+
+  <section id="s4">
+    <div class="sec-head"><span class="sec-num">4</span><h2 class="sec-title">計費制度：Rovo Credit 點數與額度池機制全解析</h2></div>
+    <p>Rovo 的價值體現於其消耗單位「Rovo Credits」。對於企業管理者而言，理解「額度池（Pooling Mechanism）」是優化資源配置的關鍵。</p>
+
+    <h3>額度池機制（Pooling）</h3>
+    <p>Rovo Credit 並非鎖定在單一用戶身上，而是根據組織內的訂閱版本進行加總。例如：若貴公司在 Confluence Premium 有 100 名用戶，在 Jira Premium 有 50 名用戶，則組織每月的總額度池為：<code>(100 * 70) + (50 * 70) = 10,500 Credits</code>。這讓企業能靈活分配高頻使用者與低頻使用者的需求。</p>
+
+    <h3>每位用戶每月配額參考</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">訂閱版本 (Edition)</th><th scope="col" class="num">Jira / Confluence / JSM（每人）</th><th scope="col" class="num">Teamwork Collection（每人）</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Standard</th><td class="num">25 Credits</td><td class="num">250 Credits</td></tr>
+          <tr><th scope="row">Premium</th><td class="num">70 Credits</td><td class="num">700 Credits</td></tr>
+          <tr><th scope="row">Enterprise</th><td class="num">150 Credits</td><td class="num">1,500 Credits</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>互動與 API 消耗成本</h3>
+    <ul class="doc">
+      <li><strong>Rovo Chat (Quick Answer)：</strong>每次 <code>10 Credits</code>。</li>
+      <li><strong>Rovo Chat (Deep Research)：</strong>每次 <code>100 Credits</code>。</li>
+      <li><strong>Teamwork Graph API：讀取操作</strong>（如總結頁面）消耗 <code>1 至 10 Credits</code>（視複雜度而定），而<strong>寫入操作</strong>（如建立 Jira 任務）則為<strong>免費</strong>。</li>
+    </ul>
+
+    <div class="callout amber">
+      <div class="c-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        重要提醒
+      </div>
+      <p>Atlassian 目前處於優惠期，<strong>尚未對超出額度的使用收費</strong>。官方預計於 2026 年 8 月開始正式計費，並承諾提前 90 天通知，且目前所有 Beta 功能均不計入消耗。</p>
+    </div>
+  </section>
+
+  <section id="s5">
+    <div class="sec-head"><span class="sec-num">5</span><h2 class="sec-title">應用場景：Rovo Agent 的 5 大實戰影響力</h2></div>
+    <p>透過整合技能與工具，Rovo Agent 能夠在以下場景中展現卓越價值：</p>
+
+    <ol class="doc">
+      <li><strong>自動化產品需求 (PRD) 生成：</strong>透過「Write PRD」技能，從對話中獲取目標與範圍，一鍵在 Confluence 生成結構化的開發文件。</li>
+      <li><strong>專案進度即時彙整：</strong>自動從 Jira 畫布與專案中抓取動態，產出包含進度、阻礙點與後續計畫的狀態更新報告。</li>
+      <li><strong>會議記錄轉化行動：</strong>讀取會議紀錄後，自動提取決策點，並在 Confluence 生成帶有負責人與時程的行動計畫。</li>
+      <li><strong>跨平台自動化操作：</strong>串接第三方應用，直接代表用戶發送 Gmail 郵件，或建立最多 4 人的 Google 日曆會議。</li>
+      <li><strong>IT/客服知識轉化：</strong>將 JSM 中已解決的疑難工單，自動轉化為高品質的「How-to」知識庫文章。</li>
+    </ol>
+
+    <div class="callout green">
+      <div class="c-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+        關鍵安全機制：權限與確認
+      </div>
+      <p>Rovo 嚴格遵循<strong>用戶原有的權限模型</strong>。AI 絕無法存取你本人無權查看的資訊。更重要的是，針對會更改數據（Mutate data）的動作，Agent <strong>始終會請求人類確認</strong>，確保 AI 的執行始終處於安全受控的範圍內。</p>
+    </div>
+  </section>
+
+  <section id="s6">
+    <div class="sec-head"><span class="sec-num">6</span><h2 class="sec-title">總結：邁向 Teamwork Graph 的新時代</h2></div>
+    <p>Rovo Agent 之所以強大，是因為它運行在 <strong>Teamwork Graph</strong> 之上。這不僅僅是資料的檢索，而是對組織內「人、專案、任務」之間隱性關聯的深度理解。Rovo 讓 AI 擁有了「上下文意識（Context Awareness）」，使其成為團隊中不可或缺的一份子。</p>
+    <p>當 AI 能夠像數位同事一樣，主動為你處理 80% 的瑣碎編排、數據彙整與流程跟進時，工作者的角色將從「執行者」晉升為「導航者」。</p>
+
+    <div class="callout violet">
+      <div class="c-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.1 9a3 3 0 1 1 5.8 1c-.4 1.4-2 2-2.6 3-.3.5-.3 1-.3 1.5"/><path d="M12 18h.01"/><circle cx="12" cy="12" r="10"/></svg>
+        結語問題
+      </div>
+      <p>當你從重複性的行政工作中解脫後，你將如何利用這些被 AI 節省下來的時間，去創造真正具備策略價值與影響力的突破？</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand">Atlassian Rovo Agent 全攻略</span>
+    <span>AI 生產力顧問導讀 · 忠實呈現原文，僅作排版與視覺化</span>
+  </div>
+</footer>
+
+</body>
+</html>
