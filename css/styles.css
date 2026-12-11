@@ -853,3 +853,37 @@ section {
 .ts-logo svg{height:14px;width:auto;display:block}
 .ts-brand .ts-sep{width:1px;height:18px;background:#c7cad1;flex:none}
 @media (max-width:640px){.ts-brand{gap:8px}.ts-logo svg{height:13px}.ts-brand .ts-sep{height:16px}}
+
+/* 頁首排版（各寬度一致）：上排品牌靠左、立即報名靠右；下排四個課程分頁等寬排齊，左右對稱 */
+.nav-content{display:grid;align-items:center;column-gap:1.5rem;row-gap:.5rem}
+.nav-tabs{flex-wrap:nowrap;justify-content:center;min-width:0}
+@media (min-width:0){
+  .nav-content{grid-template-columns:1fr auto;grid-template-areas:"brand cta" "tabs tabs";padding:.7rem 2rem .6rem}
+  .ts-brand{grid-area:brand}
+  .nav-cta{grid-area:cta}
+  .nav-tabs{grid-area:tabs;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;width:100%;max-width:1100px;margin:0 auto;padding-top:.55rem;border-top:1px solid var(--neutral-100)}
+  .course-tab{justify-content:center}
+  .hero{padding-top:10rem}
+}
+@media (max-width:768px){
+  .nav-content{padding:.6rem 1rem .5rem}
+  .nav-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem}
+  .course-tab{white-space:normal;text-align:center;line-height:1.3;padding:.4rem .4rem}
+  .hero{padding-top:12rem}
+}
+
+/* 左上角「‹ GO Jira」返回官網按鈕：TITANSOFT ｜ ‹ GO Jira  站名 */
+.gj-back{display:inline-flex;align-items:center;gap:3px;height:28px;padding:0 11px 0 7px;border-radius:999px;background:#e9f2ff;color:#0c66e4;font-size:13px;font-weight:700;letter-spacing:.01em;line-height:1;text-decoration:none;white-space:nowrap;flex:none;transition:background-color .15s,color .15s}
+.gj-back:hover{background:#cce0ff;color:#0055cc;text-decoration:none}
+.gj-back svg{width:14px;height:14px;flex:none}
+.ts-brand .nav-logo{white-space:nowrap}
+@media (max-width:640px){.ts-brand .ts-logo,.ts-brand .ts-sep{display:none}.gj-back{height:26px;font-size:12px}}
+/* 手機：站名放不下就以省略號收尾；課程分頁的難度標籤改放在課名下方 */
+.ts-brand{min-width:0}
+.ts-brand .nav-logo{min-width:0;overflow:hidden}
+.ts-brand .nav-logo span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+@media (max-width:640px){
+  .ts-brand .nav-logo{font-size:.95rem}
+  .nav-cta{padding:.5rem .85rem;font-size:.8rem}
+  .course-tab{flex-direction:column;gap:.25rem}
+}
